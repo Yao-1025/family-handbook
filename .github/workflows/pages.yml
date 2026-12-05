@@ -18,10 +18,10 @@ jobs:
           persist-credentials: false
       - name: Unpack verified static site
         env:
-          BUNDLE_KEY: ${{ secrets.SITE_BUNDLE_KEY_V25 }}
+          BUNDLE_KEY: ${{ secrets.SITE_BUNDLE_KEY_V28 }}
         run: |
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:BUNDLE_KEY -in site.bundle.enc -out "$RUNNER_TEMP/site.zip"
-          echo "79c5cc12a707f8e27fa1c6b4e8d41e36b1399fe32c580a8494aeccc6597418f9  $RUNNER_TEMP/site.zip" | sha256sum --check --status
+          echo "620efb1fe48cf335ea84193e10db355f446465386528ec6cf8d991ecc2559998  $RUNNER_TEMP/site.zip" | sha256sum --check --status
           mkdir site && unzip -q "$RUNNER_TEMP/site.zip" -d site
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
